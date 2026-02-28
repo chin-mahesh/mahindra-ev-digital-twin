@@ -1,0 +1,51 @@
+/* Add a global offset for all page content except the landing page */
+.page-container {
+  padding-top: 80px; /* This pushes your content down below the navbar */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #050505;
+}
+/* Remove default spacing on all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Force the body and the React root to fill the screen */
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  background-color: black;
+  overflow-x: hidden; /* Prevents unwanted horizontal scrolling */
+}
+/* The container sitting exactly under your navbar line */
+.marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background: black;
+  display: flex;
+  /* Adjust this height to match how large you want the car row to be */
+  height: 250px; 
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content; /* Important: prevents the row from wrapping */
+  animation: scroll 30s linear infinite;
+}
+
+.marquee-image {
+  /* This ensures all images have the same ratio and fill the height */
+  height: 250px;
+  width: auto;
+  object-fit: cover; 
+  display: block;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* Loops perfectly halfway through the doubled list */
+}
